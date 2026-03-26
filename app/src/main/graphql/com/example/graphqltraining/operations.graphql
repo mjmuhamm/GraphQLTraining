@@ -1,0 +1,28 @@
+#one request for data
+query GetLifts {
+    allLifts {
+        id
+        name
+        status
+        capacity
+    }
+}
+
+#mutation
+mutation SetLiftStatus($id: ID!, $status: LiftStatus!) {
+    setLiftStatus(id: $id, status: $status) {
+        id
+        name
+        status
+    }
+}
+
+
+#constant observation
+subscription OnLiftStatusChange {
+    liftStatusChange {
+        id
+        name
+        status
+    }
+}

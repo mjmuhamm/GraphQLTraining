@@ -1,0 +1,27 @@
+type Query {
+    allLifts(status: LiftStatus): [Lift!]!
+    Lift(id: ID!): Lift!
+}
+
+type Mutation {
+    setLiftStatus(id: ID!, status: LiftStatus!): Lift!
+}
+
+type Subscription {
+    liftStatusChange: Lift!
+}
+
+type Lift {
+    id: ID!
+    name: String!
+    status: LiftStatus!
+    capacity: Int!
+    night: Boolean!
+    elevationGain: Int!
+}
+
+enum LiftStatus {
+    OPEN
+    CLOSED
+    HOLD
+}
